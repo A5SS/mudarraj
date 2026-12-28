@@ -86,10 +86,23 @@ dd {
 @media (width < 40rem) {
   .tools {
     display: grid;
+    grid-template-columns: 1fr;
     align-items: start;
   }
 
   .tools p {
     line-height: 2;
+  }
+
+  li .button {
+    justify-self: stretch;
+  }
+
+  .more {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    border: 1px solid var(--sea);
+    border-radius: var(--corner);
+    text-decoration: none;
   }
 }

@@ -18,8 +18,10 @@ nav a {
   text-decoration: none;
 }
 
-nav a:hover {
-  background: #0a434d;
+@media (hover: hover) {
+  nav a:hover {
+    background: #0a434d;
+  }
 }
 
 nav .open {
@@ -110,6 +112,10 @@ h2 {
 
   .title {
     padding-block-start: 1.75rem;
+  }
+
+  .task .button {
+    inline-size: 100%;
   }
 
   app-stairs {

@@ -85,6 +85,10 @@ section .button {
     padding: 3.5rem var(--gutter) 2.5rem;
   }
 
+  section .button {
+    inline-size: 100%;
+  }
+
   .shot {
     inline-size: 136%;
     margin-inline: -18%;

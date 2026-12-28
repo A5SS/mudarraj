@@ -35,7 +35,7 @@
   padding: 5cqb 0.9cqi;
   border-radius: 3.6cqi;
   overflow: hidden;
-  font-size: 1.32cqi;
+  font-size: max(1.32cqi, 0.78rem);
   line-height: 1.55;
   color: var(--ink);
 }

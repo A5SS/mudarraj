@@ -100,17 +100,24 @@ strong {
   font-size: 1.35rem;
 }
 
-.portals a:hover strong {
-  text-decoration: underline;
-  text-decoration-color: var(--sand);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.4em;
+@media (hover: hover) {
+  .portals a:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--sand);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.4em;
+  }
 }
 
 @media (width < 60rem) {
   .bar {
     justify-content: space-between;
     min-block-size: 4.5rem;
+  }
+
+  .home {
+    align-items: center;
+    min-block-size: 2.75rem;
   }
 
   .home app-logo {

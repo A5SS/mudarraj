@@ -77,6 +77,14 @@
     color: inherit;
   }
 
+  a,
+  button,
+  label,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 3px solid var(--sand);
     outline-offset: 3px;
@@ -112,18 +120,10 @@
     transition: background-color 0.15s;
   }
 
-  .button:hover {
-    background: var(--deep-sea);
-  }
-
   .button.inverse {
     border-color: var(--white);
     color: var(--sea);
     background: var(--white);
-  }
-
-  .button.inverse:hover {
-    background: var(--foam);
   }
 
   .button.sandstone {
@@ -132,18 +132,32 @@
     background: var(--sand);
   }
 
-  .button.sandstone:hover {
-    background: #e58d57;
-  }
-
   .button.outline {
     border-color: currentColor;
     color: inherit;
     background: transparent;
   }
 
-  .button.outline:hover {
-    background: rgb(255 255 255 / 0.12);
+  @media (hover: hover) {
+    .button:hover {
+      background: var(--deep-sea);
+    }
+
+    .button.inverse:hover {
+      background: var(--foam);
+    }
+
+    .button.sandstone:hover {
+      background: #e58d57;
+    }
+
+    .button.outline:hover {
+      background: rgb(255 255 255 / 0.12);
+    }
+  }
+
+  .button:active {
+    filter: brightness(0.85);
   }
 
   .visually-hidden {

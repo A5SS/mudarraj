@@ -85,19 +85,8 @@ p {
     margin-block-start: 0;
   }
 
-  li:nth-child(1) app-picture {
-    aspect-ratio: 5 / 4;
-  }
-
-  li:nth-child(even) app-picture {
-    margin-inline-end: calc(-1 * var(--gutter));
-  }
-
-  li:nth-child(3) app-picture {
-    margin-inline-start: 20%;
-  }
-
-  li:nth-child(5) app-picture {
-    margin-inline: calc(-1 * var(--gutter));
+  li:nth-child(n) app-picture {
+    margin-inline: 0;
+    aspect-ratio: 4 / 3;
   }
 }
