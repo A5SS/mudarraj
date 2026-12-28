@@ -1,0 +1,88 @@
+<div class="band">
+  <nav aria-label="البوابات">
+    @for (portal of parties; track portal.party) {
+      <a
+        [routerLink]="['/portals', portal.party]"
+        routerLinkActive="open"
+        ariaCurrentWhenActive="page"
+      >
+        {{ portal.name }}
+        @if (awaited() === portal) {
+          <span class="turn"><span class="visually-hidden">بانتظار إجرائه</span></span>
+        }
+      </a>
+    }
+  </nav>
+  <div class="title">
+    <h1>{{ profile()?.portal }}</h1>
+    <p>
+      {{ placement.opportunity().title }}، {{ placement.opportunity().host }} في
+      {{ placement.opportunity().city }}
+    </p>
+  </div>
+  <app-stairs [steps]="stepNames" [current]="placement.progress()" />
+</div>
+
+<div class="board">
+  <section class="task" aria-live="polite">
+    <p>{{ notice() }}</p>
+    @if (awaited(); as next) {
+      @if (next === profile()) {
+        <button type="button" class="button sandstone" (click)="placement.advance()">
+          {{ placement.pending()?.action }}
+        </button>
+      } @else {
+        <a class="button inverse" [routerLink]="['/portals', next.party]">
+          انتقل إلى {{ next.portal }}
+        </a>
+      }
+    } @else {
+      <button type="button" class="button inverse" (click)="placement.restart()">
+        ابدأ ملفًا جديدًا
+      </button>
+    }
+  </section>
+
+  @if (party() === 'student') {
+    <section class="main">
+      @if (training()) {
+        <h2>ساعات الأسبوع 6</h2>
+        <app-hours-log />
+      } @else {
+        <h2>تفاصيل الفرصة</h2>
+        <app-opportunity-terms />
+      }
+    </section>
+    <section>
+      <h2>مستندات الملف</h2>
+      <app-document-list />
+    </section>
+  } @else if (party() === 'host') {
+    <section class="main">
+      <h2>المتدربون لدى الجهة</h2>
+      <app-trainee-table viewer="host" />
+    </section>
+    <section>
+      <h2>تقييم المتدرب</h2>
+      @if (evaluating()) {
+        <app-evaluation-form [locked]="!placement.pending()" />
+      } @else {
+        <p class="empty">يُفتح التقييم بعد اعتماد التقارير.</p>
+      }
+    </section>
+  } @else {
+    <section class="main">
+      <h2>طلابي</h2>
+      <app-trainee-table viewer="supervisor" />
+    </section>
+    <section>
+      <h2>تقرير الأسبوع 6</h2>
+      @if (training()) {
+        <p class="report">{{ report() }}</p>
+        <app-hours-log />
+      } @else {
+        <p class="empty">لا توجد تقارير قبل المباشرة.</p>
+      }
+    </section>
+  }
+</div>

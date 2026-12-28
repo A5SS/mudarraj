@@ -1,0 +1,25 @@
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+
+<app-site-header />
+
+<main id="content" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="about">
+    <app-logo />
+    <p>منصة مفتوحة المصدر لإدارة التدريب التعاوني، والبيانات المعروضة فيها تجريبية.</p>
+  </div>
+  <nav aria-label="روابط الموقع">
+    @for (link of links; track link.name) {
+      <a [routerLink]="link.path" [fragment]="link.anchor">{{ link.name }}</a>
+    }
+  </nav>
+  <nav aria-label="روابط البوابات">
+    @for (profile of parties; track profile.party) {
+      <a [routerLink]="['/portals', profile.party]">{{ profile.portal }}</a>
+    }
+  </nav>
+  <p class="rights">© 2026 عبدالله العمراني <a href="https://s6.sa">s6.sa</a></p>
+</footer>

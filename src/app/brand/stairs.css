@@ -1,0 +1,67 @@
+:host {
+  --rise: 3.5rem;
+  --trainee: 1.75rem;
+
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  padding-block-start: var(--trainee);
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  block-size: calc(var(--level) * var(--rise));
+  padding: 0.6rem 0.75rem;
+  font-size: var(--step-small);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--stair-ink, var(--slate));
+  background: var(--stair, var(--foam));
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+}
+
+li.reached {
+  color: var(--white);
+  background: var(--stair-reached, var(--sea));
+}
+
+.across {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  translate: calc(var(--at) * -100cqi / var(--count));
+  transition: translate 0.35s 0.2s;
+}
+
+.up {
+  display: block;
+  inline-size: var(--trainee);
+  block-size: var(--trainee);
+  background: var(--sand);
+  translate: 0 calc((var(--at) + 1) * var(--rise) * -1);
+  transition: translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@media (width < 40rem) {
+  li {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .across,
+  .up {
+    transition: none;
+  }
+}

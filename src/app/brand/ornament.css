@@ -1,0 +1,7 @@
+:host {
+  --tile: clamp(8rem, 14.6vw, 13.3rem);
+
+  display: block;
+  block-size: var(--tile);
+  background: url('./ornament.svg') 0 0 / var(--tile) round var(--sea);
+}

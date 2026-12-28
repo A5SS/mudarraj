@@ -1,0 +1,153 @@
+.opening {
+  display: grid;
+  place-items: center;
+  min-block-size: min(30rem, 60svh);
+  color: var(--white);
+  background: var(--sea);
+}
+
+.opening app-logo {
+  font-size: clamp(6rem, 17vw, 13rem);
+}
+
+.idea {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  padding: var(--section) var(--margin);
+  color: var(--sea);
+}
+
+.idea app-logo-mark {
+  font-size: clamp(9rem, 26vw, 21rem);
+}
+
+.idea div {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 36rem;
+}
+
+.idea p {
+  font-size: var(--step-lead);
+  color: var(--ink);
+}
+
+.colours {
+  display: flex;
+}
+
+.colours div {
+  flex-basis: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-block-size: clamp(16rem, 34vw, 27rem);
+  padding: 1.5rem;
+  color: var(--white);
+}
+
+.colours .light {
+  color: var(--ink);
+}
+
+.colours h3 {
+  font-size: var(--step-lead);
+}
+
+code {
+  align-self: start;
+  font: inherit;
+  font-weight: 600;
+}
+
+.type {
+  display: grid;
+  gap: 1rem;
+  padding: var(--section) var(--margin);
+}
+
+.type h2 {
+  direction: ltr;
+  text-align: start;
+  color: var(--sea);
+}
+
+.type div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.type div p {
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.5;
+}
+
+.type span {
+  color: var(--slate);
+}
+
+.versions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.versions div {
+  display: grid;
+  place-items: center;
+  min-block-size: 15rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--sea);
+  background: var(--foam);
+}
+
+.versions app-logo {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.versions div:nth-child(even) {
+  color: var(--white);
+  background: var(--sea);
+}
+
+.versions div:nth-child(3) {
+  background: var(--white);
+}
+
+@media (width < 48rem) {
+  .idea {
+    grid-template-columns: 1fr;
+  }
+
+  .colours {
+    flex-direction: column;
+  }
+
+  .colours div {
+    flex-basis: auto;
+    min-block-size: 8.5rem;
+  }
+
+  .colours div:first-child {
+    min-block-size: 15rem;
+  }
+
+  .versions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .versions div {
+    min-block-size: 10rem;
+    font-size: 3.5rem;
+  }
+
+  .versions app-logo {
+    font-size: 2.6rem;
+  }
+}

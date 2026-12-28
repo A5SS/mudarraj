@@ -1,0 +1,45 @@
+<header>
+  <div class="bar">
+    <a class="home" routerLink="/" aria-label="مدرّج، الصفحة الرئيسية" (click)="open.set(false)">
+      <app-logo />
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      @for (link of links; track link.name) {
+        <a [routerLink]="link.path" [fragment]="link.anchor">{{ link.name }}</a>
+      }
+    </nav>
+    <button
+      type="button"
+      class="button"
+      aria-controls="portal-menu"
+      [attr.aria-expanded]="open()"
+      (click)="toggle()"
+    >
+      <span class="wide">الدخول إلى البوابات</span>
+      <span class="narrow">القائمة</span>
+      <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" /></svg>
+    </button>
+  </div>
+
+  <div class="menu" id="portal-menu" [hidden]="!open()">
+    <ul class="portals">
+      @for (profile of parties; track profile.party) {
+        <li>
+          <a [routerLink]="['/portals', profile.party]" (click)="open.set(false)">
+            <strong>{{ profile.portal }}</strong>
+            {{ profile.promise }}
+          </a>
+        </li>
+      }
+    </ul>
+    <ul class="pages">
+      @for (link of links; track link.name) {
+        <li>
+          <a [routerLink]="link.path" [fragment]="link.anchor" (click)="open.set(false)">
+            {{ link.name }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</header>

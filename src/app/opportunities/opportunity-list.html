@@ -1,0 +1,36 @@
+<div class="tools">
+  <app-opportunity-filter />
+  <p role="status">عدد الفرص: {{ search.matches().length }}</p>
+</div>
+
+<ul>
+  @for (opportunity of shown(); track opportunity.id) {
+    <li>
+      <div class="post">
+        <h3>{{ opportunity.title }}</h3>
+        <p>{{ opportunity.host }}، {{ opportunity.field }}</p>
+      </div>
+      <dl>
+        <div>
+          <dt>المدينة</dt>
+          <dd>{{ opportunity.city }}</dd>
+        </div>
+        <div>
+          <dt>المدة</dt>
+          <dd>{{ opportunity.weeks }} أسبوعًا</dd>
+        </div>
+        <div>
+          <dt>المقاعد</dt>
+          <dd>{{ opportunity.seats }}</dd>
+        </div>
+      </dl>
+      <a class="button" routerLink="/portals/student" (click)="placement.choose(opportunity)">
+        قدّم على الفرصة <span class="visually-hidden">{{ opportunity.title }}</span>
+      </a>
+    </li>
+  }
+</ul>
+
+@if (shown().length < search.matches().length) {
+  <button type="button" class="more" (click)="showMore()">اعرض المزيد</button>
+}

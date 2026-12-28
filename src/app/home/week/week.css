@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+caption {
+  padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+  font-size: var(--step-lead);
+  font-weight: 700;
+  text-align: start;
+  color: var(--white);
+  background: var(--sea);
+}
+
+th,
+td {
+  padding: 1.1rem 0.75rem;
+  text-align: start;
+}
+
+th:first-child {
+  padding-inline-start: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+td:last-child,
+thead th:last-child {
+  inline-size: 48%;
+  padding-inline-end: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+thead {
+  font-size: var(--step-small);
+  color: var(--slate);
+}
+
+tbody tr {
+  border-block-start: 1px solid var(--line);
+}
+
+tbody th {
+  font-size: 1.2rem;
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+tfoot {
+  border-block-start: 2px solid var(--sea);
+  font-weight: 600;
+}
+
+@media (width < 44rem) {
+  :host {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 0.5fr;
+    align-items: baseline;
+    padding: 0.9rem var(--gutter);
+  }
+
+  th,
+  td,
+  th:first-child {
+    padding: 0;
+  }
+
+  td:nth-child(4) {
+    font-weight: 700;
+    text-align: end;
+  }
+
+  td:last-child {
+    grid-column: 1 / -1;
+    inline-size: auto;
+    padding: 0;
+    color: var(--slate);
+  }
+
+  tfoot tr {
+    grid-template-columns: 1fr auto;
+  }
+}

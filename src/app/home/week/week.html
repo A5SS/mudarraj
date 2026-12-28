@@ -1,0 +1,32 @@
+<table>
+  <caption>
+    الأسبوع 6، تطوير واجهات المواقع
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">اليوم</th>
+      <th scope="col">الحضور</th>
+      <th scope="col">الانصراف</th>
+      <th scope="col">الساعات</th>
+      <th scope="col">ما أُنجز</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (day of days; track day.name) {
+      <tr>
+        <th scope="row">{{ day.name }}</th>
+        <td>{{ day.arrival }}</td>
+        <td>{{ day.departure }}</td>
+        <td>{{ day.hours }}</td>
+        <td>{{ day.work }}</td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="3">مجموع الأسبوع</th>
+      <td>{{ total }}</td>
+      <td>وقّعته الجهة يوم الخميس، واعتمده المشرف الجامعي يوم الأحد.</td>
+    </tr>
+  </tfoot>
+</table>

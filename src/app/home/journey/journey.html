@@ -1,0 +1,12 @@
+<ol>
+  @for (stage of stages; track stage.name) {
+    <li>
+      <app-picture class="rise" [scene]="stage.scene" sizes="(width < 56rem) 100vw, 46rem" />
+      <div class="rise">
+        <app-marks [mark]="$index + 1" [highest]="stages.length" />
+        <h3>{{ stage.name }}</h3>
+        <p>{{ stage.story }}</p>
+      </div>
+    </li>
+  }
+</ol>

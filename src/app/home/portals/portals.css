@@ -1,0 +1,92 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  background: var(--foam);
+}
+
+.choices {
+  align-self: center;
+  padding: 3rem var(--margin) 3rem clamp(2rem, 4vw, 4rem);
+}
+
+h2 {
+  margin-block-end: 1.5rem;
+}
+
+section {
+  border-block-start: 1px solid #b3c9ca;
+}
+
+section:last-of-type {
+  border-block-end: 1px solid #b3c9ca;
+}
+
+h3 button {
+  inline-size: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  text-align: start;
+  color: var(--slate);
+  background: none;
+  cursor: pointer;
+}
+
+h3 button:hover,
+h3 button[aria-expanded='true'] {
+  color: var(--sea);
+}
+
+section p {
+  max-inline-size: 34ch;
+  font-size: var(--step-lead);
+}
+
+section .button {
+  margin-block: 1.1rem 1.75rem;
+}
+
+.photo {
+  overflow: clip;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+}
+
+.shot > app-picture:first-child {
+  block-size: 100%;
+}
+
+.screen {
+  position: absolute;
+  top: 20.1%;
+  left: 19.35%;
+  inline-size: 61.2%;
+  block-size: 56.4%;
+  border-radius: 0.9cqi;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.screen.shown {
+  opacity: 1;
+}
+
+@media (width < 56rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choices {
+    padding: 3.5rem var(--gutter) 2.5rem;
+  }
+
+  .shot {
+    inline-size: 136%;
+    margin-inline: -18%;
+  }
+}

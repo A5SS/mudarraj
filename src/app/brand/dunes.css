@@ -1,0 +1,43 @@
+:host {
+  position: relative;
+  display: block;
+  block-size: clamp(7rem, 16vw, 15rem);
+  overflow: clip;
+  pointer-events: none;
+}
+
+svg {
+  position: absolute;
+  inset-block: 0 -1px;
+  left: 0;
+  inline-size: max(200%, 100rem);
+  block-size: calc(100% + 1px);
+  animation: drift 34s linear infinite;
+}
+
+.far {
+  fill: var(--dune-far, #b9602b);
+}
+
+.middle {
+  fill: var(--dune-middle, var(--sand));
+  animation-duration: 25s;
+  animation-direction: reverse;
+}
+
+.near {
+  fill: var(--dune-near, var(--white));
+  animation-duration: 18s;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg {
+    animation: none;
+  }
+}

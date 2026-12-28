@@ -1,0 +1,27 @@
+<div class="photo">
+  <div class="shot">
+    <app-picture [scene]="phone" sizes="(width < 56rem) 250vw, 75rem" />
+    <div class="screen">
+      <app-picture [scene]="wallpaper" sizes="40rem" aria-hidden="true" />
+      <p class="clock" aria-hidden="true">8:00</p>
+      <ul aria-live="polite">
+        @for (notice of notices(); track notice.name) {
+          <li animate.enter="arriving">
+            <app-logo-mark />
+            <div>
+              <strong>{{ notice.name }}</strong>
+              <p>{{ notice.text }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="words">
+  <h2>تنبيه عند كل خطوة</h2>
+  <p>إذا قبلت الجهة الطلب أو اعتمد المشرف التقرير، يصل الطالب تنبيه بما حدث وما بقي عليه.</p>
+  <button type="button" class="button inverse" (click)="receive()">
+    {{ complete() ? 'أعد من البداية' : 'استقبل التنبيه التالي' }}
+  </button>
+</div>

@@ -1,0 +1,137 @@
+.opportunities,
+.stages,
+.week,
+.fields,
+.questions {
+  padding: var(--section) var(--margin);
+}
+
+.opportunities h2 + p {
+  margin-block: 0.4rem 2rem;
+  color: var(--slate);
+}
+
+.desk {
+  background: var(--salt);
+}
+
+.desk div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: var(--section) var(--margin) clamp(2rem, 4vw, 3.5rem);
+}
+
+.desk p {
+  max-inline-size: 48ch;
+  font-size: var(--step-lead);
+}
+
+.desk app-picture {
+  aspect-ratio: 16 / 9;
+  max-block-size: 60rem;
+  inline-size: 100%;
+}
+
+.stages h2 {
+  margin-block-end: 2rem;
+}
+
+.week {
+  background: var(--foam);
+}
+
+.week h2 {
+  margin-block-end: 2rem;
+}
+
+.into-sea {
+  --dune-far: #135c69;
+  --dune-middle: var(--shallow);
+  --dune-near: var(--deep-sea);
+
+  background: var(--sea);
+}
+
+.fields {
+  padding-block-start: 3rem;
+  color: var(--white);
+  background: var(--deep-sea);
+}
+
+.fields h2 {
+  margin-block-end: -3.5rem;
+}
+
+.questions h2 {
+  margin-block-end: 2.5rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  margin: 0;
+}
+
+dt {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+dd {
+  max-inline-size: 52ch;
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+}
+
+.closing {
+  position: relative;
+  color: var(--white);
+  background: var(--sea);
+}
+
+.closing app-picture {
+  --focus: left bottom;
+
+  block-size: clamp(32rem, 54vw, 52rem);
+}
+
+.closing h2 {
+  position: absolute;
+  inset-block-start: clamp(3rem, 8vw, 7rem);
+  inset-inline-start: var(--margin);
+  font-size: clamp(2.75rem, 1.4rem + 6.4vw, 7.5rem);
+  line-height: 1.25;
+}
+
+.closing app-dunes {
+  --dune-far: #4b2b24;
+  --dune-middle: #16343a;
+  --dune-near: var(--deep-sea);
+
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+}
+
+@media (width < 56rem) {
+  .fields h2 {
+    margin-block-end: 2rem;
+  }
+
+  .desk div {
+    grid-template-columns: 1fr;
+  }
+
+  .desk app-picture {
+    --focus: 84% center;
+
+    aspect-ratio: 1;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+  }
+}

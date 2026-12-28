@@ -1,0 +1,163 @@
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--white);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  min-block-size: 5.25rem;
+  padding-inline: var(--margin);
+}
+
+.home {
+  display: flex;
+  color: var(--sea);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  margin-inline-end: auto;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  font-size: 1.08rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 var(--sand);
+  transition: box-shadow 0.15s;
+}
+
+nav a:hover {
+  box-shadow: inset 0 -4px 0 var(--sand);
+}
+
+.button {
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.button svg {
+  inline-size: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: rotate 0.2s;
+}
+
+[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.narrow,
+.pages {
+  display: none;
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  padding: 0.75rem var(--margin) 1.75rem;
+  color: var(--white);
+  background: var(--sea);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.portals a {
+  display: block;
+  padding-block: 1.25rem;
+  text-decoration: none;
+}
+
+strong {
+  display: block;
+  font-size: 1.35rem;
+}
+
+.portals a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--sand);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+
+@media (width < 60rem) {
+  .bar {
+    justify-content: space-between;
+    min-block-size: 4.5rem;
+  }
+
+  .home app-logo {
+    font-size: min(2.6rem, 11.5vw);
+  }
+
+  nav,
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+
+  .button {
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+  }
+
+  .menu {
+    max-block-size: calc(100svh - 4.5rem);
+    overflow-y: auto;
+  }
+
+  .portals {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .portals a {
+    padding-block: 0.9rem;
+  }
+
+  .pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block-start: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .pages a {
+    display: block;
+    padding-block: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,126 @@
+:host {
+  --shot: min(100svh * 1.24, 74rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  color: var(--white);
+  background: var(--sea);
+}
+
+.photo {
+  order: 1;
+  direction: ltr;
+  overflow: clip;
+}
+
+.shot {
+  position: relative;
+  inline-size: var(--shot);
+  aspect-ratio: 4 / 3;
+  container-type: size;
+}
+
+.shot > app-picture {
+  block-size: 100%;
+}
+
+.screen {
+  position: absolute;
+  inset: 6.9% auto auto 7.25%;
+  isolation: isolate;
+  direction: rtl;
+  inline-size: 28.3%;
+  block-size: 86%;
+  padding: 5cqb 0.9cqi;
+  border-radius: 3.6cqi;
+  overflow: hidden;
+  font-size: 1.32cqi;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.screen app-picture {
+  --focus: 14% center;
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.clock {
+  margin-block-end: 3cqb;
+  font-size: 5.4cqi;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--white);
+}
+
+ul {
+  display: grid;
+  gap: 1cqb;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9cqi;
+  padding: 0.8cqi 1cqi;
+  border-radius: 1.3cqi;
+  background: var(--white);
+}
+
+app-logo-mark {
+  margin-block-start: 0.25cqi;
+  font-size: 2.4cqi;
+  color: var(--sea);
+}
+
+.arriving {
+  animation: arrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem) scale(0.94);
+  }
+}
+
+.words {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding-inline: var(--margin) clamp(2rem, 5vw, 5rem);
+}
+
+.words p {
+  max-inline-size: 38ch;
+  font-size: var(--step-lead);
+}
+
+@media (width < 56rem) {
+  :host {
+    --shot: min(240vw, 62rem);
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .words {
+    padding: 3.5rem var(--gutter) 2.5rem;
+  }
+
+  .shot {
+    left: min(0px, 50vw - var(--shot) * 0.214);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arriving {
+    animation: none;
+  }
+}

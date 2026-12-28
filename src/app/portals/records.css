@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+
+th:first-child {
+  padding-inline-start: 0;
+}
+
+thead th {
+  padding-block-start: 0;
+  font-size: var(--step-small);
+  font-weight: 400;
+  color: var(--slate);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+tfoot th,
+tfoot td {
+  border: 0;
+  font-weight: 700;
+  color: var(--sea);
+}
+
+.current th {
+  font-weight: 700;
+  color: var(--sea);
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+}

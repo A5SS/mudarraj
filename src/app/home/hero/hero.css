@@ -1,0 +1,101 @@
+:host {
+  --sky: #174f63;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: start;
+  min-block-size: clamp(38rem, 100svh - 5.25rem, 58rem);
+  padding: clamp(2.5rem, 5vw, 5rem) var(--margin);
+  overflow: clip;
+  color: var(--white);
+  background: var(--sky);
+}
+
+app-picture {
+  --focus: left bottom;
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.introduction {
+  display: grid;
+  gap: 1.5rem;
+  max-inline-size: 41rem;
+}
+
+h1 {
+  font-size: var(--step-display);
+  line-height: 1.25;
+}
+
+p {
+  max-inline-size: 40ch;
+  font-size: var(--step-lead);
+}
+
+.search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-block-start: 0.75rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-radius: var(--corner);
+  color: var(--ink);
+  background: var(--white);
+}
+
+@media (width < 80rem) {
+  .introduction {
+    max-inline-size: 34rem;
+  }
+}
+
+@media (width < 56rem) {
+  :host {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-block-size: 0;
+    padding-block: 2rem 0;
+  }
+
+  .introduction {
+    max-inline-size: none;
+  }
+
+  h1 {
+    max-inline-size: 9em;
+  }
+
+  app-picture {
+    --focus: 42% bottom;
+
+    position: relative;
+    block-size: clamp(22rem, 96vw, 40rem);
+    margin: 0 calc(-1 * var(--gutter));
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+}
+
+@media (width < 34rem) {
+  .search {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  app-picture {
+    transform-origin: left bottom;
+    animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+}

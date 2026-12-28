@@ -1,0 +1,157 @@
+@layer base, components;
+
+:root {
+  --sea: #0b4a55;
+  --deep-sea: #07333b;
+  --shallow: #2c7a82;
+  --foam: #dfecec;
+  --salt: #f2f6f6;
+  --sand: #d9793f;
+  --ink: #14282d;
+  --slate: #4b6166;
+  --line: #ccd9da;
+  --white: #ffffff;
+
+  --step-small: 0.9rem;
+  --step-body: 1.06rem;
+  --step-lead: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --step-heading: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --step-display: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+
+  --corner: 4px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page: 78rem;
+  --margin: max(var(--gutter), (100vw - var(--page)) / 2);
+  --section: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font:
+      400 var(--step-body) / 1.8 'Plex Arabic',
+      'Geeza Pro',
+      system-ui,
+      sans-serif;
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: var(--step-heading);
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sand);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--white);
+    background: var(--shallow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--sea);
+    border-radius: var(--corner);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--white);
+    text-decoration: none;
+    background: var(--sea);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .button:hover {
+    background: var(--deep-sea);
+  }
+
+  .button.inverse {
+    border-color: var(--white);
+    color: var(--sea);
+    background: var(--white);
+  }
+
+  .button.inverse:hover {
+    background: var(--foam);
+  }
+
+  .button.sandstone {
+    border-color: var(--sand);
+    color: var(--ink);
+    background: var(--sand);
+  }
+
+  .button.sandstone:hover {
+    background: #e58d57;
+  }
+
+  .button.outline {
+    border-color: currentColor;
+    color: inherit;
+    background: transparent;
+  }
+
+  .button.outline:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

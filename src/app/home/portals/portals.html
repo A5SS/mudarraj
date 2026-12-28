@@ -1,0 +1,33 @@
+<div class="choices">
+  <h2>البوابات</h2>
+  @for (profile of parties; track profile.party) {
+    <section>
+      <h3>
+        <button
+          type="button"
+          [attr.aria-expanded]="shown() === profile"
+          (click)="shown.set(profile)"
+        >
+          {{ profile.name }}
+        </button>
+      </h3>
+      @if (shown() === profile) {
+        <p>{{ profile.promise }}</p>
+        <a class="button" [routerLink]="['/portals', profile.party]">ادخل {{ profile.portal }}</a>
+      }
+    </section>
+  }
+</div>
+<div class="photo">
+  <div class="shot">
+    <app-picture [scene]="tablet" sizes="(width < 56rem) 130vw, 60vw" />
+    @for (profile of parties; track profile.party) {
+      <app-picture
+        class="screen"
+        [class.shown]="shown() === profile"
+        [scene]="profile.screen"
+        sizes="(width < 56rem) 80vw, 40vw"
+      />
+    }
+  </div>
+</div>

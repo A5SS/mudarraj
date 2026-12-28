@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+select {
+  appearance: none;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.4rem 1rem;
+  padding-inline-end: 2.5rem;
+  border: 1px solid var(--slate);
+  border-radius: var(--corner);
+  font-size: var(--step-body);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="%230b4a55" stroke-width="2"/></svg>')
+    left 1rem center / 0.75rem no-repeat var(--white);
+}

@@ -1,0 +1,57 @@
+<app-hero />
+
+<section class="opportunities" id="opportunities">
+  <h2>فرص التدريب</h2>
+  <p>بيانات تجريبية. قدّم على أي فرصة لتجرّب مسارها كاملًا في البوابات الثلاث.</p>
+  <app-opportunity-list />
+</section>
+
+<section class="desk">
+  <div>
+    <h2>ملف واحد للطالب والجهة والمشرف</h2>
+    <p>
+      خطاب الجامعة وسجل الساعات والتقارير والتقييم محفوظة في ملف المتدرب. يفتحه كل طرف من بوابته،
+      ويرى المطلوب منه في أعلى الصفحة.
+    </p>
+  </div>
+  <app-picture class="unveil" [scene]="desk" />
+</section>
+
+<section class="stages" id="stages">
+  <h2>مراحل التدريب</h2>
+  <app-journey />
+</section>
+
+<section class="week">
+  <h2>صفحة من ملف متدرب</h2>
+  <app-week />
+</section>
+
+<app-inbox />
+
+<app-dunes class="into-sea" />
+
+<section class="fields">
+  <h2>الفرص حسب المجال</h2>
+  <app-fields />
+</section>
+
+<app-portals />
+
+<section class="questions" id="questions">
+  <h2>أسئلة شائعة</h2>
+  <dl>
+    @for (question of questions; track question.title) {
+      <div>
+        <dt>{{ question.title }}</dt>
+        <dd>{{ question.answer }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="closing">
+  <app-picture [scene]="hisma" />
+  <h2>كل درجة محسوبة</h2>
+  <app-dunes />
+</section>

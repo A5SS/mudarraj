@@ -1,0 +1,49 @@
+<section class="opening">
+  <h1 class="visually-hidden">الهوية البصرية لمدرّج</h1>
+  <app-logo />
+</section>
+
+<app-ornament />
+
+<section class="idea">
+  <app-logo-mark />
+  <div>
+    <h2>مدرّج يُرى من الأعلى</h2>
+    <p>
+      المربع الرملي هو المتدرب، وحوله درجتان: الجامعة وجهة التدريب. شكل الدرجات من الشرفات المتدرجة
+      على الواجهات النبطية المنحوتة في شمال غرب المملكة.
+    </p>
+    <p>الاسم يجمع معنيين: مدرّج الجامعة الذي يبدأ منه الطالب، والتدرّج في الخبرة خطوة بعد خطوة.</p>
+  </div>
+</section>
+
+<section class="colours" aria-label="الألوان">
+  @for (colour of colours; track colour.hex) {
+    <div
+      [style.background]="colour.hex"
+      [style.flex-grow]="colour.share"
+      [class.light]="colour.light"
+    >
+      <h3>{{ colour.name }}</h3>
+      <p>{{ colour.role }}</p>
+      <code dir="ltr">{{ colour.hex }}</code>
+    </div>
+  }
+</section>
+
+<section class="type">
+  <h2>IBM Plex Sans Arabic</h2>
+  @for (weight of weights; track weight.value) {
+    <div>
+      <p [style.font-weight]="weight.value">من أول طلب إلى آخر تقرير</p>
+      <span>{{ weight.name }}، {{ weight.value }}</span>
+    </div>
+  }
+</section>
+
+<section class="versions" aria-label="استخدامات الشعار">
+  <div><app-logo /></div>
+  <div><app-logo /></div>
+  <div><app-logo-mark /></div>
+  <div><app-wordmark /></div>
+</section>
