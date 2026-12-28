@@ -1,6 +1,6 @@
 # مدرّج · Mudarraj
 
-منصة مفتوحة المصدر لإدارة التدريب التعاوني، تجمع الطالب وجهة التدريب والمشرف الجامعي في ملف واحد.
+منصة لإدارة التدريب التعاوني، تجمع الطالب وجهة التدريب والمشرف الجامعي في ملف واحد.
 
 A co-op training platform built with Angular. The student, the host organisation and the university supervisor work on the same placement file, from application to final evaluation.
 
@@ -53,8 +53,12 @@ src/app
 
 Mudarraj is an independent project and is not affiliated with any government or educational body.
 
-## License
+## Copyright
 
-© 2026 Abdullah Al-Omrani. The Mudarraj name, logo and visual identity are all rights reserved. Code is released under the [MIT License](LICENSE). IBM Plex Sans Arabic is licensed under the [SIL Open Font License](public/fonts/OFL.txt).
+© 2026 عبدالله العمراني. جميع الحقوق محفوظة.
+
+© 2026 Abdullah Al-Omrani. All rights reserved. The code, design, name, logo and visual identity may not be copied, reused, modified or distributed without written permission. See [LICENSE](LICENSE).
+
+The IBM Plex Sans Arabic typeface belongs to IBM and is used under the [SIL Open Font License](public/fonts/OFL.txt).
 
 Built by [Abdullah Al-Omrani](https://s6.sa).
