@@ -61,9 +61,21 @@ nav a:hover {
 .rights {
   grid-column: 1 / -1;
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 1.5rem;
   padding-block: 1.1rem calc(1.1rem + env(safe-area-inset-bottom));
   border-block-start: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.rights p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.rights span:last-child {
+  color: var(--foam);
 }
 
 @media (width < 48rem) {

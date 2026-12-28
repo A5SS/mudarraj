@@ -55,6 +55,6 @@ Mudarraj is an independent project and is not affiliated with any government or 
 
 ## License
 
-Code is released under the [MIT License](LICENSE). IBM Plex Sans Arabic is licensed under the [SIL Open Font License](public/fonts/OFL.txt).
+© 2026 Abdullah Al-Omrani. The Mudarraj name, logo and visual identity are all rights reserved. Code is released under the [MIT License](LICENSE). IBM Plex Sans Arabic is licensed under the [SIL Open Font License](public/fonts/OFL.txt).
 
 Built by [Abdullah Al-Omrani](https://s6.sa).
